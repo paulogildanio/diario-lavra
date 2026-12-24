@@ -118,8 +118,9 @@ if st.button("🔄 Buscar dados do dia", use_container_width=True, type="primary
             st.success("Indicadores de Perfuração consultados.")
         except Exception:
             st.warning("Perfuração indisponível. Confira os dois indicadores manualmente.")
-    except Exception:
-        st.error("Não foi possível consultar o Supabase. Verifique a conexão e os logs.")
+    except Exception as e:
+        st.error("Não foi possível consultar o Supabase. Verifique os logs.")
+        st.error(f"Tipo do erro: {type(e).__name__}")
 
 with st.form("form_informe"):
     st.subheader("▶️ Operacional")
